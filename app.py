@@ -1,4 +1,5 @@
 import os
+import secrets
 from flask import Flask
 
 # === Importación de Blueprints necesarios ===
@@ -7,7 +8,8 @@ from curso import curso_bp
 
 # === Inicialización ===
 app = Flask(__name__, static_folder='static', static_url_path='/static')
-app.secret_key = "unaClaveMuySegura123"
+# La clave no va en el código: se toma de SECRET_KEY (.env) y, si falta, se genera una al arrancar.
+app.secret_key = os.getenv('SECRET_KEY') or secrets.token_hex(32)
 
 # === Registro de Blueprints activos ===
 app.register_blueprint(foro_bp, url_prefix='/foro')
